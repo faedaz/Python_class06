@@ -1,0 +1,28 @@
+[project]
+name = "class06"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Matheus Windows",email = "matheus.fnds20@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11.5"
+dependencies = [
+    "blue (>=0.9.1,<0.10.0)",
+    "pre-commit (>=4.2.0,<5.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.isort]
+profile="black"
+
+[tool.taskpy.tasks]
+format = """
+isort main.py
+black main.py
+flake8 main.py
+"""
